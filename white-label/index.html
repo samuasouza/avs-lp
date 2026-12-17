@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVS White Label · a plataforma de faturamento com a marca do seu grupo</title>
+<meta name="description" content="Assine o AVS White Label: implantamos a plataforma de faturamento com a marca do seu grupo e fazemos os ajustes que a sua rotina pede.">
+<link rel="icon" href="assets/AVS_icone-app_quadrado-escuro.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#0E2B39; --pet:#1E5770; --agua:#3DB0AB; --agua2:#A6DDD8; --gelo:#F5F9F9; --agua-d:#1B7570;
+  --ink:#0E2B39; --muted:#4d6873; --line:#dbe7e8; --bad:#B8412F;
+  --b:#3DB0AB; --b2:#0E2B39; /* cor da marca do parceiro (muda na demo) */
+  --shadow:0 30px 60px -20px rgba(14,43,57,.35),0 12px 24px -12px rgba(14,43,57,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--gelo);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:Manrope,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.tab{font-variant-numeric:tabular-nums}
+.eyebrow{font-family:Manrope;font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--agua-d)}
+.hero .eyebrow,.dark .eyebrow,.final .eyebrow,.money .eyebrow{color:var(--agua2)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-weight:600;border-radius:999px;padding:1rem 1.6rem;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap;cursor:pointer;border:0;font-size:1rem;font-family:inherit}
+.btn-main{background:var(--agua);color:var(--deep);box-shadow:0 10px 30px -8px rgba(61,176,171,.7)}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-ghost{color:#fff;border:1px solid rgba(255,255,255,.25);background:transparent}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn .arr{transition:transform .2s}.btn:hover .arr{transform:translateX(4px)}
+.tex{position:relative;isolation:isolate}
+.tex::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(112deg,transparent 0 26px,rgba(166,221,216,.035) 26px 36px)}
+.pattern{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.07;background:url(assets/AVS_simbolo_colorido-fundo-escuro.png) 0 0/64px auto;-webkit-mask-image:radial-gradient(ellipse at 20% 30%,#000 0,transparent 60%);mask-image:radial-gradient(ellipse at 20% 30%,#000 0,transparent 60%)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s}
+nav.solid{background:rgba(14,43,57,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+nav .logo{display:flex;align-items:center;gap:.7rem;color:rgba(255,255,255,.85);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+nav .logo img{height:30px}
+nav .logo span{border-left:1px solid rgba(255,255,255,.2);padding-left:.7rem}
+nav .links{display:flex;gap:2rem;color:rgba(255,255,255,.85);font-size:.92rem}
+nav .links a:hover{color:#fff}
+nav .btn{padding:.7rem 1.2rem;font-size:.9rem}
+
+/* HERO */
+.hero{background:radial-gradient(ellipse at 70% 40%,#1E5770 0,#0E2B39 62%);color:#fff;padding:140px 0 100px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.2rem,3.9vw,3.4rem);font-weight:800;margin:1.2rem 0 1.4rem}
+.hero h1 .swap{display:inline-block;color:var(--b);transition:color .6s}
+.hero p.sub{font-size:1.12rem;color:rgba(255,255,255,.85);max-width:34rem}
+.hero .ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem}
+.pill{display:inline-flex;align-items:center;gap:.55rem;border:1px solid rgba(166,221,216,.3);background:rgba(166,221,216,.08);color:#d2efec;border-radius:999px;padding:.4rem .9rem;font-size:.82rem;font-weight:500}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--agua);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,176,171,.7)}70%,100%{box-shadow:0 0 0 10px rgba(61,176,171,0)}}
+.brands-row{display:flex;gap:.6rem;margin-top:2.4rem;flex-wrap:wrap}
+.brands-row button{display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.85);border-radius:12px;padding:.45rem .8rem .45rem .45rem;font:500 .82rem Inter;cursor:pointer;transition:all .3s}
+.brands-row button i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font:800 .62rem Manrope;font-style:normal;color:#fff}
+.brands-row button.on{background:#fff;color:var(--deep);border-color:#fff}
+
+/* palco com celular + painel */
+.stage{position:relative;height:600px}
+.desk{position:absolute;right:0;top:40px;width:470px;background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden;color:var(--ink);transform:perspective(1400px) rotateY(-10deg) rotateX(4deg);animation:deskf 9s ease-in-out infinite}
+@keyframes deskf{50%{transform:perspective(1400px) rotateY(-10deg) rotateX(4deg) translateY(-10px)}}
+.desk .bar{height:30px;background:#eef3f4;display:flex;align-items:center;gap:6px;padding:0 12px}
+.desk .bar i{width:9px;height:9px;border-radius:50%;background:#d3dcde}
+.desk .bar span{margin-left:12px;flex:0 1 240px;height:18px;border-radius:5px;background:#fff;font-size:.6rem;color:var(--muted);display:flex;align-items:center;padding:0 8px;transition:all .4s}
+.desk .in{display:grid;grid-template-columns:120px 1fr;min-height:330px}
+.desk .side{background:var(--b2);padding:14px 10px;transition:background .6s}
+.desk .side a{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.18);margin:12px 6px}
+.desk .side a.on{background:var(--b);transition:background .6s}
+.desk .main{padding:16px;background:var(--gelo)}
+.desk h6{font:700 .8rem Manrope;margin-bottom:10px}
+.desk .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.desk .kp div{background:#fff;border-radius:9px;padding:9px;font-size:.58rem;color:var(--muted)}
+.desk .kp b{display:block;font:800 .9rem Manrope;color:var(--ink);margin-top:2px}
+.desk .kp div:first-child b{color:var(--b2);transition:color .6s}
+.desk .docs{margin-top:10px;background:#fff;border-radius:9px;padding:8px 10px}
+.desk .docs .r{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:.62rem}
+.desk .docs .r:first-child{border-top:0}
+.desk .docs .r i{width:20px;height:20px;border-radius:50%;background:var(--line)}
+.desk .docs .r span{flex:1}
+.desk .docs .r b{font-size:.56rem;padding:2px 6px;border-radius:4px;background:#fff;color:var(--b2);box-shadow:inset 0 0 0 1.5px var(--b);transition:all .6s}
+
+.mk{display:grid;place-items:center;border-radius:28%;background:var(--b);color:var(--b2);font:800 .7rem Manrope;transition:background .6s;flex:none}
+.brandline{display:flex;align-items:center;gap:8px;font:800 .95rem Manrope;color:#fff;margin:2px 4px 18px}
+.brandline .mk{width:26px;height:26px;background:var(--b)}
+
+.phone{position:absolute;left:20px;bottom:0;width:250px;height:510px;border-radius:40px;background:#0a1d27;padding:10px;box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.08) inset;transform:rotate(-5deg);animation:float 8s ease-in-out infinite;z-index:3}
+@keyframes float{50%{transform:rotate(-5deg) translateY(-12px)}}
+.screen{position:relative;height:100%;border-radius:31px;background:var(--gelo);overflow:hidden;color:var(--ink)}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:76px;height:20px;border-radius:20px;background:#0a1d27;z-index:5}
+.ph-top{background:var(--b2);color:#fff;padding:38px 16px 18px;transition:background .6s}
+.ph-top .who{display:flex;align-items:center;gap:8px;font:800 .95rem Manrope}
+.ph-top .who .mk{width:28px;height:28px;font-size:.66rem}
+.ph-top small{display:block;opacity:.7;font-size:.66rem;margin-top:10px}
+.ph-top b{display:block;font:800 1.5rem Manrope;margin-top:2px}
+.ph-body{padding:14px}
+.ph-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--b);color:var(--b2);border-radius:12px;padding:12px;font-weight:600;font-size:.78rem;transition:background .6s}
+.ph-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:9px 10px;margin-top:8px;font-size:.68rem;box-shadow:0 1px 0 var(--line)}
+.ph-row small{display:block;color:var(--muted);font-size:.58rem}
+.ph-row .tg{font-size:.55rem;font-weight:700;padding:3px 6px;border-radius:4px;background:var(--line);color:var(--ink)}
+.ph-row .tg.b{background:#fff;color:var(--b2);box-shadow:inset 0 0 0 1.5px var(--b);transition:all .6s}
+.ph-foot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:.55rem;color:#5f747d;letter-spacing:.04em}
+.tagf{position:absolute;right:30px;bottom:40px;background:#fff;color:var(--ink);border-radius:14px;padding:.75rem 1rem;box-shadow:var(--shadow);font-size:.8rem;display:flex;align-items:center;gap:.6rem;z-index:4;animation:bob 6s ease-in-out infinite}
+.tagf .mk{width:30px;height:30px;font-size:.66rem}
+.tagf small{display:block;color:var(--muted);font-size:.68rem}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* faixa para quem */
+.strip{background:var(--deep);color:#fff;padding:26px 0;border-top:1px solid rgba(255,255,255,.06)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.strip div{display:flex;align-items:center;gap:.8rem;font:700 1rem Manrope}
+.strip svg{width:34px;height:34px;flex:none;stroke:var(--agua);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:rgba(61,176,171,.1);border-radius:10px;padding:6px}
+
+section{padding:120px 0;position:relative}
+.head{max-width:760px;margin-bottom:56px}
+.head.c{margin-left:auto;margin-right:auto;text-align:center}
+.head h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;margin:.8rem 0 1rem}
+.head p{font-size:1.1rem;color:var(--muted)}
+.dark{background:var(--deep);color:#fff}
+.dark .head p{color:rgba(255,255,255,.85)}
+
+/* construir x white label */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.col{border-radius:26px;padding:34px;position:relative;overflow:hidden}
+.col.build{background:#fff;box-shadow:0 1px 0 var(--line)}
+.col.wl{background:var(--deep);color:#fff;isolation:isolate}
+.col.wl::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(112deg,transparent 0 26px,rgba(166,221,216,.035) 26px 36px)}
+.col h3{font-size:1.4rem;margin-bottom:6px}
+.col>p{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+.col.wl>p{color:rgba(255,255,255,.85)}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.95rem;opacity:0;transform:translateX(-12px);transition:all .5s}
+.col.wl .item{border-color:rgba(255,255,255,.1)}
+.in .item{opacity:1;transform:none}
+.item i{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.8rem}
+.build .item i{background:#fbebe8;color:var(--bad)}
+.wl .item i{background:var(--agua);color:var(--deep)}
+.build .item span{position:relative}
+.build .item span::after{content:"";position:absolute;left:0;top:52%;height:2px;width:0;background:var(--bad);transition:width .5s}
+.build.strike .item span::after{width:100%}
+.meter{margin-top:22px;display:flex;align-items:center;gap:12px;font-size:.85rem}
+.meter b{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden;position:relative}
+.meter b::after{content:"";position:absolute;inset:0;transform-origin:left;transform:scaleX(0);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.build .meter b::after{background:var(--bad)}
+.wl .meter b{background:rgba(255,255,255,.12)}
+.wl .meter b::after{background:var(--agua)}
+.in .build .meter b::after{transform:scaleX(1)}
+.in .wl .meter b::after{transform:scaleX(.22)}
+
+/* estúdio interativo */
+.studio{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:center}
+.ctrl{background:#fff;border-radius:24px;padding:30px;box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(14,43,57,.3)}
+.ctrl label{display:block;font-weight:600;font-size:.86rem;margin:18px 0 8px}
+.ctrl label:first-child{margin-top:0}
+.ctrl input[type=text]{width:100%;font:600 1.05rem Inter;padding:.85rem 1rem;border-radius:12px;border:1.5px solid var(--line);background:var(--gelo);color:var(--ink);outline:none}
+.ctrl input[type=text]:focus{border-color:var(--agua)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:40px;height:40px;border-radius:12px;border:3px solid transparent;cursor:pointer;transition:transform .2s;box-shadow:0 0 0 1px var(--line)}
+.sw button.on{border-color:#fff;box-shadow:0 0 0 2px var(--ink);transform:scale(1.08)}
+.ctrl .opts{display:grid;gap:8px}
+.ctrl .opts div{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;padding:10px 12px;border-radius:10px;background:var(--gelo)}
+.ctrl .opts b{font-size:.72rem;color:var(--agua-d);font-weight:700}
+.ctrl .fine{font-size:.78rem;color:var(--muted);margin-top:16px}
+.preview{position:relative;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:end}
+.preview .phone{position:relative;left:auto;bottom:auto;transform:none;animation:none;width:240px;height:480px}
+.doc{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:22px;font-size:.78rem;align-self:center}
+.doc .dh{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--b);padding-bottom:12px;margin-bottom:12px;transition:border-color .5s}
+.doc .dh .brandline{color:var(--ink);margin:0}
+.doc .dh small{color:var(--muted);font-size:.66rem;text-align:right}
+.doc table{width:100%;border-collapse:collapse}
+.doc td{padding:7px 0;border-bottom:1px solid var(--line)}
+.doc td:last-child{text-align:right;font-weight:600}
+.doc .tt{display:flex;justify-content:space-between;margin-top:12px;font:800 1rem Manrope}
+.doc .tt b{color:var(--b2);transition:color .5s}
+.doc .pw{margin-top:14px;font-size:.62rem;color:#5f747d;text-align:right}
+
+/* incluído */
+.inc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 1px 0 var(--line);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(14,43,57,.4)}
+.card .anim{height:110px;border-radius:14px;background:var(--gelo);margin-bottom:18px;position:relative;overflow:hidden;display:grid;place-items:center}
+.card h3{font-size:1.08rem}
+.card p{color:var(--muted);font-size:.9rem;margin-top:6px}
+/* mini animações */
+.a-scan .pp{width:70px;height:86px;background:#fffdf7;border-radius:4px;box-shadow:0 4px 10px rgba(14,43,57,.15);padding:8px}
+.a-scan .pp i{display:block;height:3px;background:#c9d0e4;border-radius:2px;margin-bottom:7px}
+.a-scan .ln{position:absolute;left:30%;right:30%;height:2px;background:var(--agua);box-shadow:0 0 12px 3px rgba(61,176,171,.5);animation:sc 1.6s ease-in-out infinite alternate;top:14px}
+@keyframes sc{to{top:92px}}
+.a-wave{display:flex;gap:3px;align-items:center;height:50px}
+.a-wave i{width:4px;border-radius:4px;background:var(--agua);height:20%;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{height:95%}}
+.a-calc{font:800 1.5rem Manrope;color:var(--pet)}
+.a-bars{display:flex;gap:8px;align-items:flex-end;height:70px}
+.a-bars i{width:16px;border-radius:4px 4px 0 0;background:var(--agua2);animation:gr 2.4s ease-in-out infinite}
+.a-bars i:nth-child(even){background:var(--pet)}
+@keyframes gr{0%,100%{height:30%}50%{height:90%}}
+.a-diff{display:grid;gap:6px;width:70%}
+.a-diff i{display:block;height:8px;border-radius:5px;background:var(--agua2)}
+.a-diff i:nth-child(2){background:var(--pet);width:70%;animation:sh 2.4s ease-in-out infinite}
+.a-diff b{font-size:.75rem;color:var(--bad);text-align:right}
+@keyframes sh{50%{width:55%}}
+.a-team{display:flex}
+.a-team i{width:34px;height:34px;border-radius:50%;border:3px solid var(--gelo);margin-left:-10px;background:var(--agua2);animation:pop 3s ease-in-out infinite}
+.a-team i:nth-child(2){background:var(--pet);animation-delay:.3s}.a-team i:nth-child(3){background:var(--agua);animation-delay:.6s}.a-team i:nth-child(4){background:var(--deep);animation-delay:.9s}
+@keyframes pop{0%,100%{transform:translateY(0)}20%{transform:translateY(-8px)}}
+
+/* painel da operação */
+.ops{background:#fff;border-radius:22px;box-shadow:0 50px 100px -40px rgba(0,0,0,.55);overflow:hidden;color:var(--ink);max-width:1000px;margin:0 auto}
+.ops .bar{height:38px;background:#eef3f4;display:flex;align-items:center;gap:7px;padding:0 14px}
+.ops .bar i{width:11px;height:11px;border-radius:50%;background:#d3dcde}
+.ops .bar span{margin-left:16px;flex:0 1 320px;height:22px;border-radius:6px;background:#fff;font-size:.68rem;color:var(--muted);display:flex;align-items:center;padding:0 10px}
+.ops .bd{padding:24px}
+.ops .tp{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.ops .tp h5{font-size:1.1rem}
+.ops .tp small{color:var(--muted);font-size:.78rem}
+.okp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.okp div{background:var(--gelo);border-radius:12px;padding:14px}
+.okp small{font-size:.7rem;color:var(--muted)}
+.okp b{display:block;font:800 1.35rem Manrope;margin-top:4px}
+.okp .g b{color:var(--bad)}.okp .a b{color:var(--agua-d)}
+.tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.tbl th{text-align:left;font-size:.7rem;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr{transition:background .4s}
+.tbl tr.hl{background:#eef8f7}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;width:110px}
+.prog i{display:block;height:100%;width:0;background:var(--agua);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.pill-s{font-size:.66rem;font-weight:700;padding:3px 8px;border-radius:5px}
+.p-ok{background:var(--agua2);color:var(--deep)}.p-at{background:#fde9c8;color:#7a5410}
+
+/* modelo de negócio */
+.biz{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.flow{position:relative;display:grid;gap:16px}
+.node{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 1px 0 var(--line);position:relative;z-index:2}
+.node .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 .85rem Manrope;flex:none}
+.node h4{font-size:1rem}
+.node p{font-size:.85rem;color:var(--muted)}
+.link{height:34px;margin-left:42px;width:2px;background:repeating-linear-gradient(var(--agua) 0 6px,transparent 6px 12px);background-size:2px 24px;animation:fl 1s linear infinite}
+@keyframes fl{to{background-position:0 24px}}
+.calc{background:var(--deep);color:#fff;border-radius:24px;padding:30px;position:relative;overflow:hidden;isolation:isolate}
+.calc::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(112deg,transparent 0 26px,rgba(166,221,216,.035) 26px 36px)}
+.calc label{display:flex;justify-content:space-between;font-size:.9rem;color:rgba(255,255,255,.85);margin:18px 0 8px}
+.calc label b{color:#fff;font-family:Manrope}
+.calc input[type=range]{width:100%;accent-color:var(--agua)}
+.calc .res{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.calc .res small{color:rgba(255,255,255,.85);font-size:.82rem}
+.calc .res b{display:block;font:800 clamp(2.2rem,4vw,3rem) Manrope;color:var(--agua);white-space:nowrap}
+.calc .res span{font-size:.9rem;color:rgba(255,255,255,.85)}
+.calc .fine{font-size:.74rem;color:rgba(255,255,255,.85);margin-top:14px}
+
+.ck{display:grid;gap:8px;margin-top:18px}
+.ck label{display:flex!important;align-items:center;gap:10px;margin:0!important;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:all .3s;color:rgba(255,255,255,.85)!important}
+.ck label.on{background:rgba(61,176,171,.16);border-color:rgba(61,176,171,.5)}
+.ck label.fixed{cursor:default}
+.ck input{accent-color:var(--agua);width:16px;height:16px}
+.ck span{flex:1;font-size:.9rem}
+.ck b{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--agua2);font-family:Inter}
+/* etapas */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.steps::before{content:"";position:absolute;top:30px;left:12%;right:12%;height:2px;background:var(--line)}
+.steps .s{text-align:center;position:relative}
+.steps .s b{width:60px;height:60px;border-radius:18px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;margin:0 auto 16px;font:800 1.2rem Manrope;color:var(--pet);transition:all .4s}
+.steps .s.on b{background:var(--agua);border-color:var(--agua);color:var(--deep);transform:scale(1.08)}
+.steps h3{font-size:1.02rem}
+.steps p{font-size:.86rem;color:var(--muted);margin-top:6px;padding:0 6px}
+
+/* segurança */
+.sec{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sec div{border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px;background:rgba(255,255,255,.03)}
+.sec svg{width:30px;height:30px;stroke:var(--agua);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.sec h3{font-size:1.02rem}
+.sec p{font-size:.86rem;color:rgba(255,255,255,.85);margin-top:6px}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;font-family:Manrope;font-weight:700;font-size:1.1rem;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--agua);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px;max-width:680px}
+
+/* CTA final */
+.final{background:radial-gradient(ellipse at 50% 0,#1E5770 0,#0E2B39 70%);color:#fff;overflow:hidden}
+.final .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.final h2{font-size:clamp(2.2rem,4.4vw,3.4rem);font-weight:800;margin:1rem 0}
+.final p{color:rgba(255,255,255,.85);font-size:1.08rem}
+.final ul{list-style:none;margin-top:1.6rem;display:grid;gap:.7rem}
+.final li{display:flex;gap:.7rem;color:rgba(255,255,255,.85)}
+.final li::before{content:"✓";color:var(--agua2);font-weight:800}
+form.lead{background:#fff;color:var(--ink);border-radius:24px;padding:30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+form.lead h3{font-size:1.25rem;margin-bottom:16px}
+form.lead label{display:block;font-size:.8rem;font-weight:600;margin:12px 0 6px}
+form.lead input,form.lead select{width:100%;font:500 .95rem Inter;padding:.8rem .9rem;border-radius:10px;border:1.5px solid var(--line);background:var(--gelo);color:var(--ink);outline:none}
+form.lead input:focus,form.lead select:focus{border-color:var(--agua)}
+form.lead .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.lead .btn{width:100%;justify-content:center;margin-top:20px}
+form.lead .fine{font-size:.74rem;color:var(--muted);margin-top:10px;text-align:center}
+footer{background:#0a1f29;color:rgba(255,255,255,.85);padding:40px 0;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+footer img{height:34px}
+
+@media (max-width:980px){
+  nav .links{display:none}
+  .hero .wrap,.studio,.biz,.final .wrap,.vs{grid-template-columns:1fr}
+  .stage{height:560px;max-width:520px;margin:0 auto;width:100%}
+  .desk{width:340px}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .inc{grid-template-columns:1fr 1fr}
+  .sec{grid-template-columns:1fr 1fr}
+  .okp{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:30px}.steps::before{display:none}
+}
+@media (max-width:640px){
+  section{padding:84px 0}
+  .hero{padding-top:110px}
+  nav .logo span{display:none}
+  .stage{height:520px}
+  .desk{width:260px;top:10px;right:-10px}
+  .desk .in{grid-template-columns:60px 1fr;min-height:260px}
+  .desk .kp{grid-template-columns:1fr 1fr}.desk .kp div:nth-child(3){display:none}
+  .phone{left:0;width:220px;height:450px}
+  .tagf{right:0;bottom:10px}
+  .strip .wrap,.inc,.sec,.steps{grid-template-columns:1fr}
+  .preview{grid-template-columns:1fr;justify-items:center}
+  .tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
+  .ops .bd{padding:16px}
+  .col{padding:24px}
+  form.lead .row{grid-template-columns:1fr}
+  .calc .btn{white-space:normal;text-align:center}
+  .okp b{font-size:1.05rem}
+  .tbl td.n{white-space:nowrap}
+  .tbl{font-size:.78rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo"><img src="assets/AVS_logo_horizontal_colorido-fundo-escuro.png" alt="AVS"><span>White Label</span></a>
+    <div class="links">
+      <a href="#estudio">Sua marca</a>
+      <a href="#operacao">Painel</a>
+      <a href="#plano">Plano</a>
+      <a href="#faq">Dúvidas</a>
+    </div>
+    <a class="btn btn-main" href="#contato">Pedir proposta</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero tex" id="topo">
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>AVS White Label · para grupos, clínicas e equipes médicas</span>
+      <h1>Sua equipe abre o app e vê <span class="swap" id="hname">a sua marca</span>.<br>O trabalho pesado é nosso.</h1>
+      <p class="sub">Você assina, a gente implanta o AVS com o nome, as cores e o endereço do seu grupo e faz os ajustes que a sua rotina pede. Um sistema que parece feito só para vocês, porque foi.</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="#contato">Pedir proposta <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#estudio">Ver com a minha marca</a>
+      </div>
+      <div class="brands-row" id="brands" aria-label="Exemplos de marcas fictícias"></div>
+    </div>
+
+    <div class="stage" aria-label="Demonstração do app com marcas diferentes">
+      <div class="desk">
+        <div class="bar"><i></i><i></i><i></i><span id="durl">app.suamarca.com.br</span></div>
+        <div class="in">
+          <div class="side"><div class="brandline"><span class="mk" data-mk></span></div><a class="on"></a><a></a><a></a><a></a><a></a></div>
+          <div class="main">
+            <h6>Faturamento do grupo · dezembro</h6>
+            <div class="kp"><div>Faturado<b class="tab">R$ 1,2 mi</b></div><div>Médicos ativos<b class="tab">48</b></div><div>Glosas abertas<b class="tab">R$ 31 mil</b></div></div>
+            <div class="docs">
+              <div class="r"><i></i><span>Dr. A. Ramos · 38 atos</span><b>Conferido</b></div>
+              <div class="r"><i></i><span>Dra. L. Prado · 41 atos</span><b>Conferido</b></div>
+              <div class="r"><i></i><span>Dr. M. Teles · 29 atos</span><b>Conferido</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="ph-top">
+            <div class="who"><span class="mk" data-mk></span><span data-name>Sua marca</span></div>
+            <small>A receber em dezembro</small><b class="tab">R$ 24.860,30</b>
+          </div>
+          <div class="ph-body">
+            <div class="ph-btn">＋ Novo ato</div>
+            <div class="ph-row"><div>Paciente 0142<small>Convênio A</small></div><span class="tg b">PRONTO</span></div>
+            <div class="ph-row"><div>Paciente 0143<small>Particular</small></div><span class="tg">CONFERÊNCIA</span></div>
+            <div class="ph-row"><div>Paciente 0144<small>Cooperativa</small></div><span class="tg b">PAGO</span></div>
+          </div>
+          <div class="ph-foot">tecnologia AVS</div>
+        </div>
+      </div>
+      <div class="tagf"><span class="mk" data-mk></span><div><b data-name>Sua marca</b><small>implantado pelo time AVS</small></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c1-3 3.5-5 6-5s5 2 6 5M12 20c.8-2.6 2.6-4.3 4-4.8 2.5 0 5 2 6 4.8"/></svg>Grupos de anestesia</div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg>Clínicas e consultórios</div>
+    <div><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Médicos com equipe própria</div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M10 21v-5h4v5M12 8v4M10 10h4"/></svg>Cooperativas e serviços</div>
+  </div>
+</div>
+
+<!-- CONSTRUIR x WHITE LABEL -->
+<section id="porque">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Por que white label</span>
+      <h2>Ter sistema próprio sem montar uma empresa de software.</h2>
+      <p>Um sistema de faturamento anestésico não é um formulário. Tem leitura de ficha, porte, via de acesso, urgência, cinco formas de receber e um demonstrativo diferente por pagador.</p>
+    </div>
+    <div class="vs" id="vs">
+      <div class="col build rv">
+        <h3>Mandar fazer do zero</h3>
+        <p>Contratar time, ensinar a regra, pagar a manutenção para sempre.</p>
+        <div class="item" style="transition-delay:.1s"><i>✕</i><span>Time de desenvolvimento e IA</span></div>
+        <div class="item" style="transition-delay:.2s"><i>✕</i><span>Tabela CBHPM, portes e edições</span></div>
+        <div class="item" style="transition-delay:.3s"><i>✕</i><span>Leitura de ficha escrita à mão</span></div>
+        <div class="item" style="transition-delay:.4s"><i>✕</i><span>Um leitor para cada demonstrativo</span></div>
+        <div class="item" style="transition-delay:.5s"><i>✕</i><span>Segurança de dado de saúde</span></div>
+        <div class="meter"><span>Esforço</span><b></b></div>
+      </div>
+      <div class="col wl rv d1">
+        <h3>Assinar o AVS White Label</h3>
+        <p>Você cuida dos pacientes. A gente cuida do sistema.</p>
+        <div class="item" style="transition-delay:.3s"><i>✓</i><span>Sua marca no app e no painel</span></div>
+        <div class="item" style="transition-delay:.4s"><i>✓</i><span>CBHPM e regras já prontas</span></div>
+        <div class="item" style="transition-delay:.5s"><i>✓</i><span>Leitura por foto e por voz</span></div>
+        <div class="item" style="transition-delay:.6s"><i>✓</i><span>Conferência de demonstrativos</span></div>
+        <div class="item" style="transition-delay:.7s"><i>✓</i><span>Ajustes pontuais para o seu grupo</span></div>
+        <div class="meter"><span>Esforço</span><b></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTÚDIO -->
+<section id="estudio" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow">Experimente</span>
+      <h2>Veja o app com o seu nome.</h2>
+      <p>Digite o nome do seu grupo e escolha uma cor. É assim que a sua equipe vai ver todo dia.</p>
+    </div>
+    <div class="studio">
+      <div class="ctrl rv">
+        <label for="iname">Nome da marca</label>
+        <input type="text" id="iname" maxlength="22" placeholder="Ex.: Anestesia Serra" value="">
+        <label>Cor principal</label>
+        <div class="sw" id="sw"></div>
+        <label>O que a implantação deixa com a sua cara</label>
+        <div class="opts">
+          <div>Logo e cores no app e no painel <b>incluído</b></div>
+          <div>Endereço próprio (app.suamarca.com.br) <b>incluído</b></div>
+          <div>Documentos e relatórios com sua marca <b>incluído</b></div>
+          <div>Regras e tabelas por convênio do seu grupo <b>incluído</b></div>
+        </div>
+        <p class="fine">Prévia ilustrativa. Nada do que você digita sai da sua tela.</p>
+      </div>
+      <div class="preview rv d1">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="ph-top">
+              <div class="who"><span class="mk" data-mk></span><span data-name>Sua marca</span></div>
+              <small>A receber em dezembro</small><b class="tab">R$ 24.860,30</b>
+            </div>
+            <div class="ph-body">
+              <div class="ph-btn">＋ Novo ato</div>
+              <div class="ph-row"><div>Paciente 0142<small>Convênio A</small></div><span class="tg b">PRONTO</span></div>
+              <div class="ph-row"><div>Paciente 0143<small>Particular</small></div><span class="tg">CONFERÊNCIA</span></div>
+              <div class="ph-row"><div>Paciente 0144<small>Cooperativa</small></div><span class="tg b">PAGO</span></div>
+            </div>
+            <div class="ph-foot">tecnologia AVS</div>
+          </div>
+        </div>
+        <div class="doc">
+          <div class="dh"><div class="brandline"><span class="mk" data-mk></span><span data-name>Sua marca</span></div><small>Extrato de produção<br>Novembro · Dr. exemplo</small></div>
+          <table>
+            <tr><td>23 atos lançados</td><td class="tab">R$ 26.143,07</td></tr>
+            <tr><td>Recebido</td><td class="tab">R$ 24.860,00</td></tr>
+            <tr><td>Pago a menos (4 atos)</td><td class="tab" style="color:var(--bad)">R$ 1.283,07</td></tr>
+          </table>
+          <div class="tt"><span>Recuperar</span><b class="tab">R$ 1.283,07</b></div>
+          <div class="pw">Valores fictícios · tecnologia AVS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUÍDO -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">O que vem por baixo da sua marca</span>
+      <h2>Um produto inteiro, já rodando no centro cirúrgico.</h2>
+      <p>O mesmo AVS que a equipe Anestesia Vale dos Sinos usa no dia a dia. Você não começa do zero: começa do que já funciona.</p>
+    </div>
+    <div class="inc">
+      <div class="card rv"><div class="anim a-scan"><div class="pp"><i></i><i style="width:70%"></i><i></i><i style="width:80%"></i><i style="width:60%"></i></div><span class="ln"></span></div><h3>Leitura da ficha por foto</h3><p>Paciente, convênio, procedimentos e horários saem da ficha de papel ou do PDF.</p></div>
+      <div class="card rv d1"><div class="anim"><div class="a-wave" id="w1"></div></div><h3>O que foi feito, por voz</h3><p>O médico fala do jeito dele. O AVS sugere os códigos TUSS.</p></div>
+      <div class="card rv d2"><div class="anim"><span class="a-calc tab" id="acalc">R$ 1.846,74</span></div><h3>Cálculo pela CBHPM</h3><p>Porte, via de acesso, acomodação e urgência, com tabela própria por convênio.</p></div>
+      <div class="card rv"><div class="anim"><div class="a-diff"><i></i><i></i><b>− R$ 307,44</b></div></div><h3>Estimado × recebido</h3><p>Lê demonstrativos Unimed, Doctor Clin, COOPA, TISS e NFS-e e aponta o que faltou.</p></div>
+      <div class="card rv d1"><div class="anim"><div class="a-bars"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.8s"></i><i style="animation-delay:1s"></i></div></div><h3>Painel financeiro</h3><p>Faturado, a receber, recebido e glosado. Por médico, convênio e mês.</p></div>
+      <div class="card rv d2"><div class="anim"><div class="a-team"><i></i><i></i><i></i><i></i></div></div><h3>Equipe e papéis</h3><p>Médico, secretária e gestor, cada um vê o que precisa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAINEL DA OPERAÇÃO -->
+<section class="dark tex" id="operacao">
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow">Para quem gerencia o grupo</span>
+      <h2>A produção de toda a equipe numa tela. Com o seu nome no topo.</h2>
+      <p>Quem fez, quanto faturou, o que está parado e onde o convênio pagou menos. Para cobrar, repassar e decidir.</p>
+    </div>
+    <div class="ops rv d1" id="ops">
+      <div class="bar"><i></i><i></i><i></i><span>app.suamarca.com.br/gestao</span></div>
+      <div class="bd">
+        <div class="tp"><h5>Gestão do grupo · novembro</h5><small>valores fictícios</small></div>
+        <div class="okp">
+          <div><small>Médicos ativos</small><b class="tab" data-count="48">0</b></div>
+          <div><small>Atos no mês</small><b class="tab" data-count="1126">0</b></div>
+          <div class="a"><small>Recebido</small><b class="tab" data-count="1184320" data-money0>R$ 0</b></div>
+          <div class="g"><small>Pago a menos</small><b class="tab" data-count="31460" data-money0>R$ 0</b></div>
+        </div>
+        <table class="tbl" id="tbl">
+          <tr><th>Médico</th><th>Atos</th><th>Conferidos</th><th class="n">Pago a menos</th><th class="n">Status</th></tr>
+          <tr><td>Dr. A. Ramos</td><td class="tab">38</td><td><div class="prog"><i data-w="100"></i></div></td><td class="n">R$ 0,00</td><td class="n"><span class="pill-s p-ok">EM DIA</span></td></tr>
+          <tr><td>Dra. L. Prado</td><td class="tab">41</td><td><div class="prog"><i data-w="92"></i></div></td><td class="n">R$ 1.283,07</td><td class="n"><span class="pill-s p-at">RECORRER</span></td></tr>
+          <tr><td>Dr. M. Teles</td><td class="tab">29</td><td><div class="prog"><i data-w="100"></i></div></td><td class="n">R$ 0,00</td><td class="n"><span class="pill-s p-ok">EM DIA</span></td></tr>
+          <tr><td>Dra. C. Viana</td><td class="tab">33</td><td><div class="prog"><i data-w="76"></i></div></td><td class="n">R$ 2.410,50</td><td class="n"><span class="pill-s p-at">RECORRER</span></td></tr>
+          <tr><td>Dr. R. Lemos</td><td class="tab">26</td><td><div class="prog"><i data-w="100"></i></div></td><td class="n">R$ 0,00</td><td class="n"><span class="pill-s p-ok">EM DIA</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANO -->
+<section id="plano">
+  <div class="wrap biz">
+    <div class="rv">
+      <span class="eyebrow">Como funciona o plano</span>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;margin:.8rem 0 1.6rem">Você assina. A gente implanta, ajusta e mantém.</h2>
+      <div class="flow">
+        <div class="node"><div class="ic" style="background:var(--agua2);color:var(--deep)">1</div><div><h4>Implantação</h4><p>Sua marca, seu endereço, seus convênios e tabelas configurados pelo nosso time.</p></div></div>
+        <div class="link"></div>
+        <div class="node"><div class="ic" style="background:var(--agua);color:var(--deep)">2</div><div><h4>Ajustes pontuais</h4><p>As adaptações que a rotina do seu grupo pede, combinadas no escopo.</p></div></div>
+        <div class="link"></div>
+        <div class="node"><div class="ic" style="background:var(--deep);color:#fff"><img src="assets/AVS_simbolo_colorido-fundo-escuro.png" alt="" style="width:26px"></div><div><h4>Mensalidade</h4><p>Sistema no ar, atualizações da CBHPM e dos leitores, suporte à sua equipe.</p></div></div>
+      </div>
+    </div>
+    <div class="calc rv d1" id="cfg">
+      <h3 style="font-size:1.3rem">Monte o escopo do seu grupo</h3>
+      <p style="color:rgba(255,255,255,.85);font-size:.88rem;margin-top:4px">Marque o que você precisa. Isso vai junto no pedido de proposta.</p>
+      <div class="ck">
+        <label class="on fixed"><input type="checkbox" checked disabled><span>Marca, cores e endereço próprio</span><b>base</b></label>
+        <label class="on fixed"><input type="checkbox" checked disabled><span>Convênios e tabelas do grupo</span><b>base</b></label>
+        <label><input type="checkbox" value="Relatório no formato do grupo"><span>Relatório no formato do grupo</span><b>ajuste</b></label>
+        <label><input type="checkbox" value="Campos extras na ficha"><span>Campos extras na ficha</span><b>ajuste</b></label>
+        <label><input type="checkbox" value="Regra de repasse entre médicos"><span>Regra de repasse entre médicos</span><b>ajuste</b></label>
+        <label><input type="checkbox" value="Importação do histórico"><span>Importação do histórico</span><b>ajuste</b></label>
+        <label><input type="checkbox" value="Ícone próprio no celular"><span>Ícone próprio no celular</span><b>ajuste</b></label>
+      </div>
+      <div class="res">
+        <small>Seu escopo</small>
+        <b class="tab" id="nesc">2 itens</b>
+        <span id="tesc">Implantação base</span>
+      </div>
+      <a class="btn btn-main" href="#contato" style="margin-top:20px;width:100%;justify-content:center">Pedir proposta com esse escopo <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPAS -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow">Como começa</span>
+      <h2>Da assinatura ao primeiro ato com a sua marca.</h2>
+    </div>
+    <div class="steps" id="steps">
+      <div class="s rv"><b>1</b><h3>Escopo</h3><p>Entendemos seu grupo, seus convênios e os ajustes que você precisa.</p></div>
+      <div class="s rv d1"><b>2</b><h3>Sua marca</h3><p>Logo, cores, endereço próprio e documentos com a identidade do grupo.</p></div>
+      <div class="s rv d2"><b>3</b><h3>Ajustes</h3><p>Convênios, tabelas e os ajustes pontuais combinados no escopo.</p></div>
+      <div class="s rv d3"><b>4</b><h3>Equipe usando</h3><p>Treinamento rápido da equipe e suporte contínuo no plano.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURANÇA -->
+<section class="dark tex">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Dados de saúde</span>
+      <h2>A sua marca na frente. Os dados do seu grupo isolados atrás.</h2>
+    </div>
+    <div class="sec">
+      <div class="rv"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><h3>Separado por equipe</h3><p>Cada consulta ao banco é filtrada pela equipe. Um grupo nunca vê os dados de outro.</p></div>
+      <div class="rv d1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Arquivo por link temporário</h3><p>Fichas e documentos só abrem por links que expiram em pouco tempo.</p></div>
+      <div class="rv d2"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><h3>A IA sugere, o médico decide</h3><p>Nenhum código vale sem a confirmação de quem fez o ato.</p></div>
+      <div class="rv d3"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><h3>Os dados são do grupo</h3><p>Exportação completa quando quiser. Sem prender ninguém.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="head c rv"><span class="eyebrow">Dúvidas</span><h2>O que os parceiros perguntam primeiro.</h2></div>
+    <div class="faq rv">
+      <details><summary>Isso é white label mesmo?</summary><p>É. Você assina, a gente entrega o AVS com a identidade do seu grupo: nome, logo, cores e endereço. Sua equipe usa como se fosse um sistema próprio. A tecnologia, a manutenção e as atualizações continuam com o AVS.</p></details>
+      <details><summary>O que entra na implantação?</summary><p>Sua marca no app, no painel e nos documentos, o endereço próprio, o cadastro dos seus convênios e tabelas, as regras de pagamento de cada um e o treinamento da equipe.</p></details>
+      <details><summary>O que é um ajuste pontual?</summary><p>Uma adaptação para a rotina do seu grupo: um relatório no formato que vocês usam, um campo a mais na ficha, uma regra de repasse entre os médicos da equipe. Os ajustes combinados no escopo entram na implantação.</p></details>
+      <details><summary>E se eu precisar de algo maior depois?</summary><p>Avaliamos junto com você. Ajustes pequenos seguem no plano. Projetos maiores ganham escopo e orçamento à parte, sem surpresa.</p></details>
+      <details><summary>Quanto custa?</summary><p>Uma taxa de implantação e uma mensalidade. Os dois dependem do tamanho da equipe e dos ajustes que você escolher. A proposta sai depois da primeira conversa.</p></details>
+      <details><summary>Minha equipe vai ver o nome AVS?</summary><p>O app, o painel e os documentos levam a sua marca. O AVS aparece só numa assinatura discreta de tecnologia.</p></details>
+      <details><summary>Quem é o dono dos dados?</summary><p>O seu grupo. O AVS processa os dados para o sistema funcionar e entrega a exportação completa quando você pedir.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final tex" id="contato">
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">AVS White Label</span>
+      <h2>O sistema do seu grupo, com o nome do seu grupo.</h2>
+      <p>Conte como sua equipe trabalha. A gente devolve uma proposta com implantação, ajustes e mensalidade.</p>
+      <ul><li>Demonstração com dados fictícios</li><li>Proposta pelo tamanho da equipe e pelos ajustes</li><li>Implantação feita pelo time do AVS</li></ul>
+    </div>
+    <form class="lead rv d1" id="lead">
+      <h3>Pedir proposta</h3>
+      <div class="row">
+        <div><label for="fn">Seu nome</label><input id="fn" required></div>
+        <div><label for="fo">Organização</label><input id="fo" required></div>
+      </div>
+      <label for="ft">Tipo</label>
+      <select id="ft"><option>Grupo de anestesia</option><option>Clínica ou consultório</option><option>Médico com equipe própria</option><option>Cooperativa ou serviço</option><option>Outro</option></select>
+      <div class="row">
+        <div><label for="fq">Quantos médicos</label><select id="fq"><option>1 a 3</option><option>4 a 10</option><option>11 a 30</option><option>Mais de 30</option></select></div>
+        <div><label for="fw">WhatsApp</label><input id="fw" inputmode="tel" required></div>
+      </div>
+      <input type="hidden" id="fesc"><p id="fesct" style="font-size:.78rem;color:var(--muted);margin-top:12px"></p>
+      <button class="btn btn-main" type="submit">Quero minha proposta <span class="arr">→</span></button>
+      <p class="fine" id="lmsg">Respondemos em até um dia útil.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/AVS_logo_horizontal-com-descritor_colorido-fundo-escuro.png" alt="AVS Anesthesia Value System">
+    <span>© 2026 AVS · Azvor e Bruno Bosa · White Label</span>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const brl=(v,d=0)=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const root=document.documentElement;
+
+/* nav */
+const nav=document.getElementById('nav');const onS=()=>nav.classList.toggle('solid',scrollY>30);addEventListener('scroll',onS,{passive:true});onS();
+
+/* marcas fictícias para a demo */
+const BR=[
+  {n:'Anestesia Serra',c:'#3DB0AB',d:'#0E2B39',u:'app.anestesiaserra.com.br'},
+  {n:'Grupo Aurora',c:'#E0894B',d:'#3a2418',u:'app.grupoaurora.com.br'},
+  {n:'Coopnorte',c:'#7F9BFC',d:'#15204a',u:'app.coopnorte.med.br'},
+  {n:'Lumen Faturamento',c:'#B794E6',d:'#24163a',u:'app.lumenfat.com.br'},
+];
+const ini=n=>n.trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'SM';
+function apply(b,scope=document){
+  const t=scope===document?root:scope;
+  t.style.setProperty('--b',b.c);t.style.setProperty('--b2',b.d);
+  scope.querySelectorAll('[data-name]').forEach(e=>e.textContent=b.n);
+  scope.querySelectorAll('[data-mk]').forEach(e=>e.textContent=ini(b.n));
+}
+const hero=document.querySelector('.hero');
+const row=document.getElementById('brands');let bi=0,timer;
+BR.forEach((b,i)=>{const x=document.createElement('button');x.type='button';x.innerHTML=`<i style="background:${b.c};color:${b.d}">${ini(b.n)}</i>${b.n}`;x.onclick=()=>{go(i);clearInterval(timer)};row.appendChild(x)});
+function go(i){bi=i;const b=BR[i];apply(b,hero);document.getElementById('hname').textContent=b.n;document.getElementById('durl').textContent=b.u;
+  [...row.children].forEach((x,j)=>x.classList.toggle('on',j===i))}
+go(0);if(!RM)timer=setInterval(()=>go((bi+1)%BR.length),2800);
+
+/* estúdio */
+const studio=document.getElementById('estudio');
+const COLS=[['#3DB0AB','#0E2B39'],['#7FB3CC','#0b1f2a'],['#E0894B','#3a2418'],['#7F9BFC','#15204a'],['#B794E6','#24163a'],['#EE8A79','#3b1813'],['#4FC07E','#10301f']];
+let sc=0;const sw=document.getElementById('sw'),iname=document.getElementById('iname');
+COLS.forEach((c,i)=>{const x=document.createElement('button');x.type='button';x.style.background=c[0];x.setAttribute('aria-label','Cor '+(i+1));x.onclick=()=>{sc=i;upd()};sw.appendChild(x)});
+function upd(){const n=iname.value.trim()||'Sua marca';apply({n,c:COLS[sc][0],d:COLS[sc][1]},studio);[...sw.children].forEach((x,j)=>x.classList.toggle('on',j===sc))}
+iname.addEventListener('input',upd);upd();
+
+/* ondas */
+const w=document.getElementById('w1');for(let i=0;i<22;i++){const b=document.createElement('i');b.style.animationDelay=Math.random().toFixed(2)+'s';b.style.animationDuration=(.6+Math.random()*.7).toFixed(2)+'s';w.appendChild(b)}
+
+/* contador */
+function count(el,to,dur=1600){const m0=el.hasAttribute('data-money0');const f=v=>m0?brl(Math.round(v)):Math.round(v).toLocaleString('pt-BR');
+  if(RM){el.textContent=f(to);return}const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=f(to*e);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+
+/* cálculo que alterna urgência */
+const ac=document.getElementById('acalc');if(!RM){let on=false;setInterval(()=>{on=!on;ac.textContent=on?'R$ 2.400,76':'R$ 1.846,74';ac.style.color=on?'var(--agua)':'var(--pet)'},2200)}
+
+/* etapas acendendo em sequência */
+function stepsLoop(){const ss=[...document.querySelectorAll('#steps .s')];let k=0;const t=()=>{ss.forEach((s,i)=>s.classList.toggle('on',i===k));k=(k+1)%ss.length};t();if(!RM)setInterval(t,1600)}
+
+/* destaca linhas da tabela */
+function tblLoop(){const rs=[...document.querySelectorAll('#tbl tr')].slice(1);document.querySelectorAll('#tbl .prog i').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*120));
+  if(RM)return;let k=0;setInterval(()=>{rs.forEach((r,i)=>r.classList.toggle('hl',i===k));k=(k+1)%rs.length},1400)}
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.classList.add('in');
+  el.querySelectorAll('[data-count]').forEach(c=>count(c,+c.dataset.count));
+  if(el.id==='ops')tblLoop();
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const vs=document.getElementById('vs');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){vs.classList.add('in');o.disconnect()}},{threshold:.2}).observe(vs);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){stepsLoop();o.disconnect()}},{threshold:.3}).observe(document.getElementById('steps'));
+
+/* configurador de escopo */
+const cks=[...document.querySelectorAll('#cfg .ck input:not([disabled])')];
+function esc(){const sel=cks.filter(c=>c.checked).map(c=>c.value);
+  cks.forEach(c=>c.closest('label').classList.toggle('on',c.checked));
+  const n=2+sel.length;document.getElementById('nesc').textContent=n+' itens';
+  document.getElementById('tesc').textContent=sel.length?'Implantação base + '+sel.length+(sel.length>1?' ajustes':' ajuste'):'Implantação base';
+  document.getElementById('fesc').value=sel.join('; ');
+  document.getElementById('fesct').textContent=sel.length?'Ajustes escolhidos: '+sel.join(', ')+'.':'';}
+cks.forEach(c=>c.onchange=esc);esc();
+
+/* formulário: ainda sem destino definido */
+document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();
+  document.getElementById('lmsg').textContent='Formulário de demonstração: o envio ainda não está ligado.';});
+})();
+</script>
+</body>
+</html>
